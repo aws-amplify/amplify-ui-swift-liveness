@@ -446,7 +446,7 @@ final class LivenessPreviewGeometryTests: XCTestCase {
 
     // MARK: - Get-ready column width
 
-    /// Given: The container the get-ready preview gets on an iPhone 15 (below the begin button)
+    /// Given: The container the get-ready preview gets on an iPhone 15 (above the begin button)
     /// When: The column width is fitted
     /// Then: The width binds, so the layout is unchanged
     func testGetReadyColumnWidthIsUnchangedOnPhones() {
@@ -455,30 +455,38 @@ final class LivenessPreviewGeometryTests: XCTestCase {
         XCTAssertEqual(width, 393, accuracy: 0.0001)
     }
 
-    /// Given: Every tall viewport from the preview-rect sweep
+    /// Given: Every phone screen from the preview-rect sweep
     /// When: The column width is fitted
     /// Then: Each one keeps its own width
-    func testGetReadyColumnWidthIsUnchangedForAllTallViewports() {
-        let tallViewports: [CGSize] = [
+    func testGetReadyColumnWidthIsUnchangedOnAllPhones() {
+        let phones: [CGSize] = [
             .init(width: 320, height: 568),
             .init(width: 375, height: 667),
             .init(width: 390, height: 844),
             .init(width: 393, height: 852),
             .init(width: 402, height: 874),
             .init(width: 430, height: 932),
-            .init(width: 440, height: 956),
-            .init(width: 768, height: 1024),
-            .init(width: 820, height: 1180),
-            .init(width: 1032, height: 1376)
+            .init(width: 440, height: 956)
         ]
 
-        for viewport in tallViewports {
+        for viewport in phones {
             let width = LivenessPreviewGeometry.columnWidth(fittingIn: viewport)
             XCTAssertEqual(
                 width, viewport.width, accuracy: 0.0001,
                 "\(Int(viewport.width))x\(Int(viewport.height)) must not move"
             )
         }
+    }
+
+    /// Given: The container a full-screen portrait 9.7" iPad leaves the preview (768x1024 less the
+    ///   status bar and the begin button)
+    /// When: The column width is fitted
+    /// Then: The height binds and the column narrows to 3/4 of the height
+    func testGetReadyColumnWidthNarrowsOnFullScreenIPads() {
+        let container = CGSize(width: 768, height: 928)
+        let width = LivenessPreviewGeometry.columnWidth(fittingIn: container)
+
+        XCTAssertEqual(width, container.height * 3 / 4, accuracy: 0.0001)
     }
 
     /// Given: A wide window (904x564 available to the preview)

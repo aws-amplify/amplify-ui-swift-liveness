@@ -116,8 +116,8 @@ final class _LivenessViewController: UIViewController {
         let cameraFrame = LivenessPreviewGeometry.previewRect(fittingIn: view.bounds.size)
         guard !cameraFrame.isEmpty, cameraFrame != viewModel.cameraViewRect else { return }
 
-        // a bare CALayer frame change implicitly animates (~0.25s); disable actions so the
-        // preview snaps to the new rect in the same pass as the oval redraw
+        // a bare CALayer frame change implicitly animates; resizes should move the preview,
+        // not animate it
         CATransaction.begin()
         CATransaction.setDisableActions(true)
         previewLayer.frame = cameraFrame

@@ -308,4 +308,23 @@ final class LivenessViewControllerGeometryTests: XCTestCase {
         XCTAssertEqual(spy.capturedSize?.width ?? -1, rotated.width, accuracy: 0.0001)
         XCTAssertEqual(spy.capturedSize?.height ?? -1, rotated.height, accuracy: 0.0001)
     }
+
+    // MARK: - Preview re-fit
+
+    /// Given: A controller in a visible window, with the preview layer in its layer tree
+    /// When: The view is resized
+    /// Then: The preview layer moves to the refitted rect without an implicit animation
+    func testPreviewRefitOnResizeIsNotAnimated() {
+        let hostWindow = UIWindow(frame: CGRect(origin: .zero, size: screen))
+        hostWindow.rootViewController = viewController
+        hostWindow.isHidden = false
+        defer { hostWindow.isHidden = true }
+        viewController.view.layer.addSublayer(previewLayer)
+        CATransaction.flush()
+
+        layout(to: window)
+
+        assertRect(previewLayer.frame, LivenessPreviewGeometry.previewRect(fittingIn: window))
+        XCTAssertNil(previewLayer.animationKeys())
+    }
 }
