@@ -29,9 +29,42 @@ jobs:
         uses: ./.github/composite_actions/run_xcodebuild_test
         with:
           scheme: FaceLiveness
-          token: ${{ secrets.CODECOV_TOKEN }}
           # Amplify Swift requires Xcode 26.0 or later.
           xcode_path: '/Applications/Xcode_26.5.app'
           destination: 'platform=iOS Simulator,name=iPhone 17 Pro Max,OS=26.5'
           generate_coverage: true
           other_flags: '-skipPackagePluginValidation'
+      - name: Upload coverage report
+        uses: actions/upload-artifact@c7d193f32edcb7bfad88892161225aeda64e9392 # v4.0.0
+        with:
+          name: FaceLiveness-Coverage
+          path: ${{ github.workspace }}/FaceLiveness-Coverage.lcov
+          if-no-files-found: error
+          retention-days: 1
+
+  # Uploads from its own job, so the code under test never runs with id-token: write.
+  upload-coverage:
+    name: Upload Coverage
+    needs: test-iOS
+    # Forks get no OIDC token, and Dependabot runs never had the Codecov token.
+    if: ${{ !github.event.pull_request.head.repo.fork && github.actor != 'dependabot[bot]' }}
+    # Coverage is observability only: a failed upload must not fail the run.
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@8e5e7e5ab8b370d6c329ec480221332ada57f0ab # v3.5.2
+        with:
+          persist-credentials: false
+      - name: Retrieve coverage report
+        uses: actions/download-artifact@f44cd7b40bfd40b6aa1cc1b9b5b7bf03d3c67110 # 4.1.0
+        with:
+          name: FaceLiveness-Coverage
+          path: ${{ github.workspace }}
+      - name: Upload report to Codecov
+        uses: codecov/codecov-action@84508663e988701840491b86de86b666e8a86bed # v4.3.0
+        with:
+          use_oidc: true
