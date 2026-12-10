@@ -9,12 +9,13 @@ import SwiftUI
 
 struct RecordingButton: View {
     @Environment(\.faceLivenessDetectorTheme) private var theme
+    @Environment(\.faceLivenessDetectorLocalizedStrings) private var localized
     var body: some View {
         VStack(alignment: .center) {
             Circle()
                 .foregroundColor(.hex("#F92626"))
                 .frame(width: 17, height: 17)
-            Text(LocalizedStrings.challenge_recording_indicator_label)
+            Text(localized(LocalizedStrings.challenge_recording_indicator_label))
                 .font(theme.fonts.caption)
                 .fontWeight(.bold)
                 .foregroundColor(theme.colors.onBackground)

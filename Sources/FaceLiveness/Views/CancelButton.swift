@@ -32,6 +32,7 @@ struct CancelButtonOptions {
 /// The close (X) button, or what the app shows instead. Every option cancels the check through
 /// `action`.
 struct CancelButton: View {
+    @Environment(\.faceLivenessDetectorLocalizedStrings) private var localized
     let options: CancelButtonOptions
     let action: () -> Void
 
@@ -43,7 +44,7 @@ struct CancelButton: View {
             EmptyView()
         case .custom:
             options.content?(
-                .init(cancel: action, accessibilityLabel: LocalizedStrings.close_button_a11y)
+                .init(cancel: action, accessibilityLabel: localized(LocalizedStrings.close_button_a11y))
             )
         }
     }
