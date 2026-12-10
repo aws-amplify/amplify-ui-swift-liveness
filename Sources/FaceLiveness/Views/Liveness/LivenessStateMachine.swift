@@ -161,7 +161,7 @@ struct LivenessStateMachine {
         case multipleFaces
         case faceTooClose
         
-        var localizedValue: String {
+        var localizedValue: LivenessString {
             switch self {
             case .pendingCheck:
                 return LocalizedStrings.amplify_ui_liveness_face_not_prepared_reason_pendingCheck

@@ -9,6 +9,7 @@ import SwiftUI
 
 struct LoadingPageView: View {
     @Environment(\.faceLivenessDetectorTheme) private var theme
+    @Environment(\.faceLivenessDetectorLocalizedStrings) private var localized
 
     var body: some View {
         VStack {
@@ -16,7 +17,7 @@ struct LoadingPageView: View {
                 // `.tint(_:)` doesn't color the circular style on iOS 15
                 ProgressView()
                     .progressViewStyle(CircularProgressViewStyle(tint: theme.colors.primary))
-                Text(LocalizedStrings.challenge_connecting)
+                Text(localized(LocalizedStrings.challenge_connecting))
                     .font(theme.fonts.body)
                     .foregroundColor(theme.colors.onBackground)
             }

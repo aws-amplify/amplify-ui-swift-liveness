@@ -58,7 +58,7 @@ final class FaceLivenessDetectorCancelButtonTests: XCTestCase {
         givenConfiguration?.cancel()
 
         XCTAssertTrue(cancelled)
-        XCTAssertEqual(givenConfiguration?.accessibilityLabel, LocalizedStrings.close_button_a11y)
+        XCTAssertEqual(givenConfiguration?.accessibilityLabel, LocalizedStrings.close_button_a11y.defaultValue)
     }
 
     /// Given: A detector with both a replacement close button and `hidesCancelButton`
