@@ -12,6 +12,7 @@ import SwiftUI
 struct RotateDeviceView: View {
     var cancelButtonOptions = CancelButtonOptions()
     @Environment(\.faceLivenessDetectorTheme) private var theme
+    @Environment(\.faceLivenessDetectorLocalizedStrings) private var localized
     let onClose: () -> Void
 
     var body: some View {
@@ -29,14 +30,14 @@ struct RotateDeviceView: View {
                 Spacer()
 
                 VStack {
-                    Text(LocalizedStrings.orientation_prompt_title)
+                    Text(localized(LocalizedStrings.orientation_prompt_title))
                         .font(theme.fonts.title2)
                         .fontWeight(.medium)
                         .multilineTextAlignment(.center)
                         .accessibilityAddTraits(.isHeader)
                         .padding(8)
 
-                    Text(LocalizedStrings.orientation_prompt_description)
+                    Text(localized(LocalizedStrings.orientation_prompt_description))
                         .font(theme.fonts.body)
                         .multilineTextAlignment(.center)
                         .padding(8)

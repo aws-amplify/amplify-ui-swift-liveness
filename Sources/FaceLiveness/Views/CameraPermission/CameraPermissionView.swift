@@ -9,6 +9,7 @@ import SwiftUI
 
 struct CameraPermissionView: View {
     @Environment(\.faceLivenessDetectorTheme) private var theme
+    @Environment(\.faceLivenessDetectorLocalizedStrings) private var localized
     @Binding var displayingCameraPermissionsNeededAlert: Bool
 
     init(
@@ -21,13 +22,13 @@ struct CameraPermissionView: View {
         VStack(alignment: .center) {
             Spacer()
             VStack {
-                Text(LocalizedStrings.camera_permission_change_setting_header)
+                Text(localized(LocalizedStrings.camera_permission_change_setting_header))
                     .font(theme.fonts.title2)
                     .fontWeight(.medium)
                     .multilineTextAlignment(.center)
                     .padding(8)
                     
-                Text(LocalizedStrings.camera_permission_change_setting_description)
+                Text(localized(LocalizedStrings.camera_permission_change_setting_description))
                     .font(theme.fonts.body)
                     .multilineTextAlignment(.center)
                     .padding(8)
@@ -38,15 +39,15 @@ struct CameraPermissionView: View {
         .foregroundColor(theme.colors.onBackground)
         .alert(isPresented: $displayingCameraPermissionsNeededAlert) {
             Alert(
-                title: Text(LocalizedStrings.camera_setting_alert_title),
-                message: Text(LocalizedStrings.camera_setting_alert_message),
+                title: Text(localized(LocalizedStrings.camera_setting_alert_title)),
+                message: Text(localized(LocalizedStrings.camera_setting_alert_message)),
                 primaryButton: .default(
-                    Text(LocalizedStrings.camera_setting_alert_update_setting_button_text).bold(),
+                    Text(localized(LocalizedStrings.camera_setting_alert_update_setting_button_text)).bold(),
                     action: {
                         goToSettingsAppPage()
                     }),
                 secondaryButton: .default(
-                    Text(LocalizedStrings.camera_setting_alert_not_now_button_text)
+                    Text(localized(LocalizedStrings.camera_setting_alert_not_now_button_text))
                 )
             )
         }
@@ -62,7 +63,7 @@ struct CameraPermissionView: View {
         Button(
             action: goToSettingsAppPage,
             label: {
-                Text(LocalizedStrings.camera_permission_change_setting_button_title)
+                Text(localized(LocalizedStrings.camera_permission_change_setting_button_title))
                     .font(theme.fonts.body)
                     .foregroundColor(theme.colors.onPrimary)
                     .frame(maxWidth: .infinity)

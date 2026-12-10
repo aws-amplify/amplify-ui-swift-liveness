@@ -11,13 +11,14 @@ import Combine
 
 struct InstructionContainerView: View {
     @Environment(\.faceLivenessDetectorTheme) private var theme
+    @Environment(\.faceLivenessDetectorLocalizedStrings) private var localized
     @ObservedObject var viewModel: FaceLivenessDetectionViewModel
 
     var body: some View {
         switch viewModel.livenessState.state {
         case .displayingFreshness:
             InstructionView(
-                text: LocalizedStrings.challenge_instruction_hold_still,
+                text: localized(LocalizedStrings.challenge_instruction_hold_still),
                 backgroundColor: theme.colors.primary,
                 textColor: theme.colors.onPrimary,
                 font: theme.fonts.title
@@ -25,13 +26,13 @@ struct InstructionContainerView: View {
             .onAppear {
                 UIAccessibility.post(
                     notification: .announcement,
-                    argument: LocalizedStrings.challenge_instruction_hold_still
+                    argument: localized(LocalizedStrings.challenge_instruction_hold_still)
                 )
             }
 
         case .awaitingFaceInOvalMatch(.faceTooClose, _):
             InstructionView(
-                text: LocalizedStrings.challenge_instruction_move_face_back,
+                text: localized(LocalizedStrings.challenge_instruction_move_face_back),
                 backgroundColor: theme.colors.error,
                 textColor: theme.colors.onError,
                 font: theme.fonts.title
@@ -39,13 +40,13 @@ struct InstructionContainerView: View {
             .onAppear {
                 UIAccessibility.post(
                     notification: .announcement,
-                    argument: LocalizedStrings.challenge_instruction_move_face_back
+                    argument: localized(LocalizedStrings.challenge_instruction_move_face_back)
                 )
             }
 
         case .awaitingFaceInOvalMatch(let reason, let percentage):
             InstructionView(
-                text: .init(reason.localizedValue),
+                text: localized(reason.localizedValue),
                 backgroundColor: theme.colors.primary,
                 textColor: theme.colors.onPrimary,
                 font: theme.fonts.title
@@ -60,7 +61,7 @@ struct InstructionContainerView: View {
             .frame(width: 200, height: 30)
         case .recording(ovalDisplayed: true):
             InstructionView(
-                text: LocalizedStrings.challenge_instruction_move_face_closer,
+                text: localized(LocalizedStrings.challenge_instruction_move_face_closer),
                 backgroundColor: theme.colors.primary,
                 textColor: theme.colors.onPrimary,
                 font: theme.fonts.title
@@ -68,7 +69,7 @@ struct InstructionContainerView: View {
             .onAppear {
                 UIAccessibility.post(
                     notification: .announcement,
-                    argument: LocalizedStrings.challenge_instruction_move_face_closer
+                    argument: localized(LocalizedStrings.challenge_instruction_move_face_closer)
                 )
             }
 
@@ -81,38 +82,38 @@ struct InstructionContainerView: View {
             .frame(width: 200, height: 30)
         case .pendingFacePreparedConfirmation(let reason):
             InstructionView(
-                text: .init(reason.localizedValue),
+                text: localized(reason.localizedValue),
                 backgroundColor: theme.colors.primary,
                 textColor: theme.colors.onPrimary,
                 font: theme.fonts.title
             )
         case .completedDisplayingFreshness:
             InstructionView(
-                text: LocalizedStrings.challenge_verifying,
+                text: localized(LocalizedStrings.challenge_verifying),
                 backgroundColor: theme.colors.background
             )
             .onAppear {
                 UIAccessibility.post(
                     notification: .announcement,
-                    argument: LocalizedStrings.challenge_verifying
+                    argument: localized(LocalizedStrings.challenge_verifying)
                 )
             }
         case .completedNoLightCheck:
             InstructionView(
-                text: LocalizedStrings.challenge_verifying,
+                text: localized(LocalizedStrings.challenge_verifying),
                 backgroundColor: theme.colors.background
             )
             .onAppear {
                 UIAccessibility.post(
                     notification: .announcement,
-                    argument: LocalizedStrings.challenge_verifying
+                    argument: localized(LocalizedStrings.challenge_verifying)
                 )
             }
         case .faceMatched:
             if let challenge = viewModel.challengeReceived,
                case .faceMovementAndLightChallenge = challenge {
                 InstructionView(
-                    text: LocalizedStrings.challenge_instruction_hold_still,
+                    text: localized(LocalizedStrings.challenge_instruction_hold_still),
                     backgroundColor: theme.colors.primary,
                     textColor: theme.colors.onPrimary,
                     font: theme.fonts.title

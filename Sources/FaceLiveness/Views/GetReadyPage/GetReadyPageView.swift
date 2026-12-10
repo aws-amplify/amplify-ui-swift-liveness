@@ -10,6 +10,7 @@ import SwiftUI
 
 struct GetReadyPageView: View {
     @Environment(\.faceLivenessDetectorTheme) private var theme
+    @Environment(\.faceLivenessDetectorLocalizedStrings) private var localized
     let beginCheckButtonDisabled: Bool
     let onBegin: () -> Void
     let challenge: Challenge
@@ -36,14 +37,14 @@ struct GetReadyPageView: View {
                 CameraPreviewView(cameraPosition: cameraPosition, sharedCaptureSession: sharedCaptureSession)
                 VStack {
                     WarningBox(
-                        titleText: LocalizedStrings.get_ready_photosensitivity_title,
-                        bodyText: LocalizedStrings.get_ready_photosensitivity_description,
-                        infoButtonAccessibilityLabel: LocalizedStrings.get_ready_photosensitivity_icon_a11y,
+                        titleText: localized(LocalizedStrings.get_ready_photosensitivity_title),
+                        bodyText: localized(LocalizedStrings.get_ready_photosensitivity_description),
+                        infoButtonAccessibilityLabel: localized(LocalizedStrings.get_ready_photosensitivity_icon_a11y),
                         popoverContent: { photosensitivityWarningPopoverContent }
                     )
                     .accessibilityElement(children: .combine)
                     .opacity(challenge == Challenge.faceMovementAndLightChallenge("2.0.0") ? 1.0 : 0.0)
-                    Text(LocalizedStrings.preview_center_your_face_text)
+                    Text(localized(LocalizedStrings.preview_center_your_face_text))
                         .font(theme.fonts.title)
                         .foregroundColor(theme.colors.onBackground)
                         .multilineTextAlignment(.center)
@@ -58,7 +59,7 @@ struct GetReadyPageView: View {
         Button(
             action: onBegin,
             label: {
-                Text(LocalizedStrings.get_ready_begin_check)
+                Text(localized(LocalizedStrings.get_ready_begin_check))
                     .font(theme.fonts.body)
                     .foregroundColor(theme.colors.onPrimary)
                     .frame(maxWidth: .infinity)
@@ -74,12 +75,12 @@ struct GetReadyPageView: View {
 
     private var photosensitivityWarningPopoverContent: some View {
         VStack {
-            Text(LocalizedStrings.get_ready_photosensitivity_dialog_title)
+            Text(localized(LocalizedStrings.get_ready_photosensitivity_dialog_title))
                 .font(theme.fonts.title3)
                 .fontWeight(.medium)
                 .frame(alignment: .center)
                 .padding()
-            Text(LocalizedStrings.get_ready_photosensitivity_dialog_description)
+            Text(localized(LocalizedStrings.get_ready_photosensitivity_dialog_description))
                 .font(theme.fonts.body)
                 .padding()
             Spacer()

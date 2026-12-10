@@ -37,8 +37,9 @@ extension FaceLivenessDetectorView {
         /// ``FaceLivenessDetectionError/userCancelled``.
         public let cancel: @MainActor () -> Void
 
-        /// The localized label VoiceOver reads for the default button ("Close"), for your
-        /// button to use as its own.
+        /// The localized label VoiceOver reads for the default button ("Close", or your text
+        /// from ``View/faceLivenessDetectorLocalizedStrings(_:)``), for your button to
+        /// use as its own.
         public let accessibilityLabel: String
     }
 
