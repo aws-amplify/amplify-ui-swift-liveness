@@ -40,7 +40,7 @@ final class FaceLivenessDetectorLocalizedStringsTests: XCTestCase {
     /// Then: It shows the override's text
     func testTheModifierReachesTheViews() {
         let probe = StringsProbe()
-        render(
+        _ = HostedView(
             StringsReader(probe: probe)
                 .faceLivenessDetectorLocalizedStrings { key, _ in "Conectando... (\(key))" }
         )
@@ -53,7 +53,7 @@ final class FaceLivenessDetectorLocalizedStringsTests: XCTestCase {
     /// Then: It shows the default text
     func testViewsWithoutTheModifierShowTheDefault() {
         let probe = StringsProbe()
-        render(StringsReader(probe: probe))
+        _ = HostedView(StringsReader(probe: probe))
 
         XCTAssertEqual(probe.strings.last, "Connecting...")
     }
@@ -64,35 +64,14 @@ final class FaceLivenessDetectorLocalizedStringsTests: XCTestCase {
     /// Then: The view shows the new language's text
     func testPassingANewClosureUpdatesTheViews() {
         let probe = StringsProbe()
-        let host = LanguageHost()
-        render(LocalizedRoot(host: host, probe: probe))
+        let languages = LanguageHost()
+        let hosted = HostedView(LocalizedRoot(host: languages, probe: probe))
         XCTAssertEqual(probe.strings.last, "Connecting... (en)")
 
-        host.language = "es"
-        spinRunLoop()
+        languages.language = "es"
+        hosted.spinRunLoop()
 
         XCTAssertEqual(probe.strings.last, "Connecting... (es)", "a closure for the new language must reach the views")
-    }
-
-    // MARK: - Helpers
-
-    private var window: UIWindow?
-
-    private func render<Content: View>(_ view: Content) {
-        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 100, height: 100))
-        window.rootViewController = UIHostingController(rootView: view)
-        window.makeKeyAndVisible()
-        self.window = window
-        spinRunLoop()
-    }
-
-    private func spinRunLoop() {
-        window?.rootViewController?.view.layoutIfNeeded()
-        RunLoop.main.run(until: Date().addingTimeInterval(0.1))
-    }
-
-    override func tearDown() {
-        window = nil
     }
 }
 
