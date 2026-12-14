@@ -25,7 +25,7 @@ enum LocalizedStrings {
     /// en = "Photosensitivity Warning"
     static let get_ready_photosensitivity_title = LivenessString("amplify_ui_liveness_get_ready_photosensitivity_title")
 
-    /// en = "This check displays colored lights. Use caution if you are photosensitive."
+    /// en = "This check flashes different colors. Use caution if you are photosensitive."
     static let get_ready_photosensitivity_description = LivenessString("amplify_ui_liveness_get_ready_photosensitivity_description")
 
     /// en = "Photosensitivity Information"
@@ -34,7 +34,7 @@ enum LocalizedStrings {
     /// en = "Photosensitivity warning"
     static let get_ready_photosensitivity_dialog_title = LivenessString("amplify_ui_liveness_get_ready_photosensitivity_dialog_title")
 
-    /// en = "A small percentage of individuals may experience epileptic seizures when exposed to colored lights. Use caution if you, or anyone in your family, have an epileptic condition."
+    /// en = "Some people may experience epileptic seizures when exposed to colored lights. Use caution if you, or anyone in your family, have an epileptic condition."
     static let get_ready_photosensitivity_dialog_description = LivenessString("amplify_ui_liveness_get_ready_photosensitivity_dialog_description")
 
     /// en = "Start video check"
@@ -91,10 +91,10 @@ enum LocalizedStrings {
     /// en = "Camera is not accessible"
     static let camera_permission_change_setting_header = LivenessString("amplify_ui_liveness_camera_permission_button_header")
     
-    /// en = "You may have to go into settings to grant camera permissions and close the app and retry"
+    /// en = "You may have to go into settings to grant camera permissions and close the app and retry."
     static let camera_permission_change_setting_description = LivenessString("amplify_ui_liveness_camera_permission_button_description")
     
-    /// en = ""
+    /// en = " "
     static let amplify_ui_liveness_face_not_prepared_reason_pendingCheck = LivenessString("amplify_ui_liveness_face_not_prepared_reason_pendingCheck")
     
     /// en = "Move closer"

@@ -58,6 +58,22 @@ final class FaceLivenessDetectorLocalizedStringsTests: XCTestCase {
         XCTAssertEqual(probe.strings.last, "Connecting...")
     }
 
+    /// Given: A view rendered inside `faceLivenessDetectorLocalizedStrings`, with a closure that
+    ///   captures the app's language
+    /// When: The language changes, so a closure capturing the new language is passed
+    /// Then: The view shows the new language's text
+    func testPassingANewClosureUpdatesTheViews() {
+        let probe = StringsProbe()
+        let host = LanguageHost()
+        render(LocalizedRoot(host: host, probe: probe))
+        XCTAssertEqual(probe.strings.last, "Connecting... (en)")
+
+        host.language = "es"
+        spinRunLoop()
+
+        XCTAssertEqual(probe.strings.last, "Connecting... (es)", "a closure for the new language must reach the views")
+    }
+
     // MARK: - Helpers
 
     private var window: UIWindow?
@@ -67,7 +83,11 @@ final class FaceLivenessDetectorLocalizedStringsTests: XCTestCase {
         window.rootViewController = UIHostingController(rootView: view)
         window.makeKeyAndVisible()
         self.window = window
-        window.rootViewController?.view.layoutIfNeeded()
+        spinRunLoop()
+    }
+
+    private func spinRunLoop() {
+        window?.rootViewController?.view.layoutIfNeeded()
         RunLoop.main.run(until: Date().addingTimeInterval(0.1))
     }
 
@@ -90,5 +110,24 @@ private struct StringsReader: View {
         let text = localized(LocalizedStrings.challenge_connecting)
         probe.strings.append(text)
         return Text(text)
+    }
+}
+
+@MainActor
+private final class LanguageHost: ObservableObject {
+    @Published var language = "en"
+}
+
+/// Applies `faceLivenessDetectorLocalizedStrings` the way the docs suggest: the closure captures
+/// the language it shows.
+private struct LocalizedRoot: View {
+    @ObservedObject var host: LanguageHost
+    let probe: StringsProbe
+
+    var body: some View {
+        StringsReader(probe: probe)
+            .faceLivenessDetectorLocalizedStrings { [language = host.language] _, defaultValue in
+                "\(defaultValue) (\(language))"
+            }
     }
 }
