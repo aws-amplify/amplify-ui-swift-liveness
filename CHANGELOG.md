@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.7.0 (2026-12-15)
+
+### Features
+
+- let apps provide the text shown by the liveness views (#285)
+
+### Bug Fixes
+
+- pick up a language the app switches to while running (#283)
+- remove localized strings no code path can show (#263)
+
 ## 1.6.0 (2026-11-06)
 
 ### Features
