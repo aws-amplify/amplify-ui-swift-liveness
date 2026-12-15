@@ -41,10 +41,10 @@ final class FaceLivenessDetectorCancelButtonTests: XCTestCase {
         XCTAssertEqual(shown.cancelButtonOptions.resolved, .standard)
     }
 
-    /// Given: A detector with a replacement close button
-    /// When: The replacement is built and calls the cancel action in its configuration
-    /// Then: The action is the one that cancels the check, and the configuration has the
-    ///   default button's accessibility label
+    /// Given: A replacement close button, rendered inside `faceLivenessDetectorLocalizedStrings`
+    /// When: The replacement is rendered and calls the cancel action in its configuration
+    /// Then: The action is the one that cancels the check, and the configuration has the app's
+    ///   text for the close button's accessibility label
     func testTheReplacementIsGivenTheCancelActionAndAccessibilityLabel() {
         var givenConfiguration: FaceLivenessDetectorView.CancelButtonConfiguration?
         let detector = makeDetector().cancelButton { configuration -> EmptyView in
@@ -54,11 +54,14 @@ final class FaceLivenessDetectorCancelButtonTests: XCTestCase {
         XCTAssertEqual(detector.cancelButtonOptions.resolved, .custom)
 
         var cancelled = false
-        _ = CancelButton(options: detector.cancelButtonOptions, action: { cancelled = true }).body
+        _ = HostedView(
+            CancelButton(options: detector.cancelButtonOptions, action: { cancelled = true })
+                .faceLivenessDetectorLocalizedStrings { _, _ in "Cerrar" }
+        )
         givenConfiguration?.cancel()
 
         XCTAssertTrue(cancelled)
-        XCTAssertEqual(givenConfiguration?.accessibilityLabel, LocalizedStrings.close_button_a11y)
+        XCTAssertEqual(givenConfiguration?.accessibilityLabel, "Cerrar")
     }
 
     /// Given: A detector with both a replacement close button and `hidesCancelButton`
