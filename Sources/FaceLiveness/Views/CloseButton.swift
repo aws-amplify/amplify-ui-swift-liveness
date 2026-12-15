@@ -9,6 +9,7 @@ import SwiftUI
 
 struct CloseButton: View {
     @Environment(\.faceLivenessDetectorTheme) private var theme
+    @Environment(\.faceLivenessDetectorLocalizedStrings) private var localized
     let action: () -> Void
 
     var body: some View {
@@ -21,7 +22,7 @@ struct CloseButton: View {
                     .frame(width: 44, height: 44)
                     .background(theme.colors.background)
                     .clipShape(Circle())
-                    .accessibilityLabel(Text(LocalizedStrings.close_button_a11y))
+                    .accessibilityLabel(Text(localized(LocalizedStrings.close_button_a11y)))
             }
         )
     }

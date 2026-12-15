@@ -5,8 +5,6 @@ inputs:
   scheme:
     required: true
     type: string
-  token:
-    required: true
   project_path:
     required: false
     type: string
@@ -73,9 +71,3 @@ runs:
         cd ${{ github.workspace }}
         xcrun llvm-cov export -format="lcov" -instr-profile $pathCoverage Build/Build/Products/Debug-${{ inputs.sdk }}/${SCHEME}Tests.xctest/${SCHEME}Tests > $SCHEME-Coverage.lcov
       shell: bash
-
-    - name: Upload Report
-      if: ${{ inputs.generate_coverage == 'true' }}
-      uses: codecov/codecov-action@84508663e988701840491b86de86b666e8a86bed # v4.3.0
-      with:
-        token: ${{ inputs.token }}
