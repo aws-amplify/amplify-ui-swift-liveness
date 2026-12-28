@@ -11,9 +11,15 @@ import AVFoundation
 class LivenessCaptureSession {
     let captureDevice: LivenessCaptureDevice
     private let captureQueue = DispatchQueue(label: "com.amazonaws.faceliveness.cameracapturequeue")
-    private let configurationQueue = DispatchQueue(label: "com.amazonaws.faceliveness.sessionconfiguration", qos: .userInteractive)
+    /// Runs the blocking camera start and stop. Shared so a new session starts after the previous one stops.
+    private static let configurationQueue = DispatchQueue(label: "com.amazonaws.faceliveness.sessionconfiguration", qos: .userInteractive)
     let outputDelegate: AVCaptureVideoDataOutputSampleBufferDelegate
-    var captureSession: AVCaptureSession?
+    /// Locked because the service's queue can stop the camera while the main thread uses it.
+    var captureSession: AVCaptureSession? {
+        get { captureSessionStorage.value }
+        set { captureSessionStorage.value = newValue }
+    }
+    private let captureSessionStorage = Synchronized<AVCaptureSession?>(nil)
     
     var outputSampleBufferCapturer: OutputSampleBufferCapturer? {
         return outputDelegate as? OutputSampleBufferCapturer
@@ -72,7 +78,7 @@ class LivenessCaptureSession {
         guard let session = captureSession else { return }
         let diagnostics = outputSampleBufferCapturer?.diagnostics
         let facing = captureDevice.avCaptureDevice?.position
-        configurationQueue.async {
+        Self.configurationQueue.async {
             session.startRunning()
             if session.isRunning {
                 diagnostics?.onCameraBound(facing: facing == .back ? "back" : "front")
@@ -103,22 +109,25 @@ class LivenessCaptureSession {
         outputSampleBufferCapturer?.previewFrameHandler.value = nil
     }
 
+    /// Tears the session down on the configuration queue without blocking the caller.
+    /// Only the first of concurrent or repeated calls does anything.
     func stopRunning() {
-        guard let session = captureSession else { return }
-        defer {
-            captureSession = nil
-        }
+        guard let session = captureSessionStorage.exchange(nil) else { return }
 
-        if session.isRunning {
-            session.stopRunning()
-        }
+        Self.configurationQueue.async {
+            if session.isRunning {
+                session.stopRunning()
+            }
 
-        for input in session.inputs {
-            session.removeInput(input)
-        }
-        
-        for output in session.outputs {
-            session.removeOutput(output)
+            session.beginConfiguration()
+            for input in session.inputs {
+                session.removeInput(input)
+            }
+
+            for output in session.outputs {
+                session.removeOutput(output)
+            }
+            session.commitConfiguration()
         }
     }
 
