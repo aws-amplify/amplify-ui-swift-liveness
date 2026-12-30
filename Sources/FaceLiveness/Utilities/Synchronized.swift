@@ -28,4 +28,13 @@ final class Synchronized<Value>: @unchecked Sendable {
             lock.unlock()
         }
     }
+
+    /// Atomically sets a new value and returns the old one.
+    func exchange(_ newValue: Value) -> Value {
+        lock.lock()
+        defer { lock.unlock() }
+        let oldValue = storage
+        storage = newValue
+        return oldValue
+    }
 }
