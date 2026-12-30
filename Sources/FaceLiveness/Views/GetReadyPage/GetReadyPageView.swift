@@ -33,23 +33,30 @@ struct GetReadyPageView: View {
 
     var body: some View {
         VStack {
-            ZStack {
-                CameraPreviewView(cameraPosition: cameraPosition, sharedCaptureSession: sharedCaptureSession)
-                VStack {
-                    WarningBox(
-                        titleText: localized(LocalizedStrings.get_ready_photosensitivity_title),
-                        bodyText: localized(LocalizedStrings.get_ready_photosensitivity_description),
-                        infoButtonAccessibilityLabel: localized(LocalizedStrings.get_ready_photosensitivity_icon_a11y),
-                        popoverContent: { photosensitivityWarningPopoverContent }
-                    )
-                    .accessibilityElement(children: .combine)
-                    .opacity(challenge == Challenge.faceMovementAndLightChallenge("2.0.0") ? 1.0 : 0.0)
-                    Text(localized(LocalizedStrings.preview_center_your_face_text))
-                        .font(theme.fonts.title)
-                        .foregroundColor(theme.colors.onBackground)
-                        .multilineTextAlignment(.center)
-                    Spacer()
-                }.padding()
+            GeometryReader { geometry in
+                ZStack {
+                    CameraPreviewView(cameraPosition: cameraPosition, sharedCaptureSession: sharedCaptureSession)
+                    VStack {
+                        WarningBox(
+                            titleText: localized(LocalizedStrings.get_ready_photosensitivity_title),
+                            bodyText: localized(LocalizedStrings.get_ready_photosensitivity_description),
+                            infoButtonAccessibilityLabel: localized(LocalizedStrings.get_ready_photosensitivity_icon_a11y),
+                            popoverContent: { photosensitivityWarningPopoverContent }
+                        )
+                        .accessibilityElement(children: .combine)
+                        .opacity(challenge == Challenge.faceMovementAndLightChallenge("2.0.0") ? 1.0 : 0.0)
+                        Text(localized(LocalizedStrings.preview_center_your_face_text))
+                            .font(theme.fonts.title)
+                            .foregroundColor(theme.colors.onBackground)
+                            .multilineTextAlignment(.center)
+                        Spacer()
+                    }.padding()
+                }
+                // never wider than a 3:4 column of the available height, so the ellipse (sized
+                // as a fraction of its container) stays proportionate on wide windows; on
+                // phones the width binds, so the layout is unchanged
+                .frame(width: LivenessPreviewGeometry.columnWidth(fittingIn: geometry.size))
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             beginCheckButton
         }
